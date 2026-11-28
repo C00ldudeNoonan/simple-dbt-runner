@@ -46,7 +46,7 @@ jobs:
 
     - name: dbt build
       id: build
-      if: ${{ always() && '!cancelled()' }}
+      if: ${{ always() && !cancelled() }}
       run: |
         cd project_goes_here 
         if [ -f "prev_run_state/manifest.json" ]; then
